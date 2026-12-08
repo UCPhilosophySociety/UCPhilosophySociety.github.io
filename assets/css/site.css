@@ -23,9 +23,9 @@ html[data-theme="light"] {
   --text: #181818;
   --muted: #4c4c4c;
   --line: #c6c6c6;
-  --accent: #985000;
-  --accent-hover: #713900;
-  --warm: #c36e13;
+  --accent: #ffc43b;
+  --accent-hover: #ffe393;
+  --warm: #ff8f3c;
   --paper: #faf9f6;
   --minutes: #287fa9;
   --newsletter: #3f8950;
