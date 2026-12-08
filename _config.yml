@@ -6,16 +6,32 @@ timezone: Pacific/Auckland
 markdown: kramdown
 
 collections:
+  events:
+    output: true
+    permalink: /events/:name/
   publications:
     output: true
     permalink: /publications/:name/
+  administration:
+    output: true
+    permalink: /publications/administration/:name/
 
 defaults:
+  - scope:
+      path: ""
+      type: events
+    values:
+      layout: event
   - scope:
       path: ""
       type: publications
     values:
       layout: publication
+  - scope:
+      path: ""
+      type: administration
+    values:
+      layout: administration
 
 exclude:
   - README.md

@@ -1,37 +1,35 @@
-# UC Philosophy Society website — draft
+# UC Philosophy Society website
 
-This website is published from `main`; `site-draft` remains available for trying subsequent edits. The mobile-first homepage has the logo, Society name and **Publications** link on one top row, then "What are we about?", "Meet the Society", Latest announcement, and a traditional boxed Next event card. The About and Events pages are reached through the relevant homepage links. The site has the earlier soft system sans-serif font. Dark mode retains the charcoal background. Light mode uses a white background, dark text and the alternative Society logo. Appearance follows the visitor's device preference until they choose a mode with the footer button; that choice is saved. The announcement's yellow eight-point asterisk is drawn as SVG to avoid emoji differences between devices. There are no blur effects or background images.
+This is the live GitHub Pages Jekyll site. It is published from `main`; `site-draft` is used for reviewing changes.
 
-## Content editing
+## The lowest-effort publishing workflow
 
-Edit `_data/site.yml` to replace the provisional introduction, purpose and contact text with agreed club wording. Add `contact_email` and `contact_phone` there when approved; the footer will show clickable email and telephone links on all pages, including the homepage. Until then, the footer displays a placeholder. Edit `_data/announcement.yml` for the latest announcement; leave its title empty to show the holding message. Add the Society's events to `_data/events.yml` under `items` with `date: YYYY-MM-DD`; the homepage automatically shows the earliest upcoming event and the Events page splits past and future events. The homepage's Next event card currently uses a full-width Explore events button with no thumbnail; event photographs can be reconsidered later.
+**An event is one Markdown file.** Copy `_templates/event.md` to `_events/YYYY-MM-DD-title.md`. Fill in `title`, `date`, `time`, `location` and `description`. Jekyll puts it on the Events page automatically. The homepage selects the next upcoming REAL event. No extra index or calendar entry needs editing.
 
-Add people to `_data/executive.yml` under `members`. People with `featured: true` get large cards with role and optional biography. General executive members use `featured: false` and appear in smaller cards. Images can be uploaded to `assets/images/` and linked via `image: "/assets/images/your-photo.jpg"`.
+After an event, write its recap **in the Markdown body below the front matter** (after the second `---`). If that body contains content, it automatically generates a **Recap** archive entry that links to the recap section of the event page. If the body is empty, there is no recap listing. Add text or images using ordinary Markdown.
 
-## Publications
+If there was a Society meeting, add an optional `minutes: |` block in the event's front matter (with each line indented by two spaces). It automatically generates a separate **Minutes** archive entry linking to the minutes at the end of that SAME event page. No `post: yes/no` switch is needed. `minutes_summary` and `recap_summary` are optional short descriptions for the archive. For a guest speaker with no business minutes, omit the `minutes` block entirely.
 
-Put Markdown files into `_publications/`. The category can be `minutes`, `newsletter`, `editorial` or `other` and will receive a consistent colour in the archive. Keep only **approved public** meeting notes here; internal records should not be published in this repository.
+**Newsletter or independent member writing:** Copy `_templates/publication.md` to `_publications/YYYY-MM-DD-title.md`. Use `type: newsletter` for newsletters and `type: contribution` for member work. A regular independent publication doesn't need an event.
 
-Example filename: `2027-03-14-meeting.md`.
+**Approved administrative records:** Copy `_templates/administration.md` into `_administration/`. These have a separate, secondary archive at `/publications/administration/`. Use `featured: true` only for genuinely current important documents (for example, an adopted constitution). This archive is public: do not store internal-only documents here.
 
-```markdown
----
-title: "March meeting notes"
-date: 2027-03-14
-type: minutes
-author: "UC Philosophy Society"
-summary: "Notes approved for public release."
----
+The Social Publications page shows Minutes, Newsletters and Recaps, filtered by **month and year together** (e.g. November 2026). On desktop it has an administrative sidebar and on mobile a simple administrative link below the main archive. The month/type filters accept shareable URLs such as `/publications/?type=minutes&month=2026-11`.
 
-## Main body
+## Demonstration content
 
-Meeting notes go here.
-```
+Files containing `demo: true` and `[DEMO]` are FICTIONAL test data, not real events or official records. The Events page lists them separately as demo events, and the home page ignores them. The Publications archive deliberately shows demo entries so the filters can be tested. Before promotion, **delete the sample Markdown files** under `_events/`, `_publications/` and `_administration/` once the real records are ready.
 
-The archive filters by type and year automatically, and empty filters return a clear message.
+## Transcript storage and handover
 
-## Development and publishing
+**Never commit private transcripts, identifiable participant details, draft meeting notes, or audio to this PUBLIC repository, including to an unlinked folder or another branch.** Git history does not provide privacy.
 
-The published website is served from the `main` branch using standard GitHub Pages Jekyll (no external packages or build tooling). The `site-draft` branch is retained to workshop future revisions. After approval, fast-forward `main` to the reviewed draft commit.
+Create a separate **private organisation-owned GitHub repository** for working transcripts. Recommended name: `UCPhilosophySociety/private-transcripts`. This repository is NOT automatically created by the website. Keep access restricted to the current secretary and a designated executive handover/recovery contact; review access when officeholders change. Keep the transcript filenames tied to event dates and IDs, e.g. `2027/2027-03-04-discussion-evening.md`. Do not link private GitHub files from public pages.
 
-The dark logo is at `assets/images/philsoc-logo.png`, and the light-background alternative at `assets/images/philsoc-logo-light.webp`. Keep the original supplied artwork as the master if larger assets are required.
+Record participants' agreement to recording, retention, potential quotation and access arrangements BEFORE recording. If any audio is created, delete it according to the agreed retention schedule once the approved record is prepared. A private repository provides controlled access, but Git history preserves prior versions; deleting or overwriting a committed transcript does not guarantee its erasure. Accordingly, determine a retention policy before placing personal transcripts into Git at all. For material that must be reliably erased later, use a suitable restricted-access drive instead of Git, or ensure permanent retention is explicitly approved.
+
+## Other content
+
+Edit `_data/site.yml` for official purpose and contact details and `_data/announcement.yml` for home announcements. Add executive profiles to `_data/executive.yml`. Images that can be published may be uploaded to `assets/images/`; reference them with paths such as `/assets/images/event-photo.jpg`.
+
+The site uses a mobile-first header, light/dark themes and the original yellow accent. No additional runtime backend, package or external database is needed.

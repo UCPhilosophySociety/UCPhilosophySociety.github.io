@@ -1,29 +1,47 @@
 (() => {
-  const posts = [...document.querySelectorAll('.publication-item')];
-  if (!posts.length) return;
-  const buttons = [...document.querySelectorAll('[data-filter-type]')];
-  const year = document.getElementById('publication-year');
+  const records = Array.from(document.querySelectorAll('.publication-item[data-publication-type]'));
+  const buttons = Array.from(document.querySelectorAll('[data-filter-type]'));
+  const months = Array.from(document.querySelectorAll('[data-month-filter]'));
+  const status = document.getElementById('archive-status');
   const none = document.getElementById('no-results');
-  let type = 'all';
-
-  function update() {
-    let shown = 0;
-    posts.forEach((post) => {
-      const visible = (type === 'all' || post.dataset.publicationType === type)
-        && (year.value === 'all' || post.dataset.publicationYear === year.value);
-      post.hidden = !visible;
-      if (visible) shown += 1;
-    });
-    buttons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.filterType === type));
-    });
-    none.hidden = shown !== 0;
+  if (!records.length) {
+    if (status) status.textContent = 'No public archive records yet.';
+    return;
   }
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      type = button.dataset.filterType;
-      update();
+
+  const params = new URLSearchParams(window.location.search);
+  const allowed = new Set(buttons.map(button => button.dataset.filterType));
+  let type = params.get('type') || 'all';
+  let month = params.get('month') || 'all';
+  if (!allowed.has(type)) type = 'all';
+  if (!months.some(select => Array.from(select.options).some(option => option.value === month))) month = 'all';
+
+  function render() {
+    let count = 0;
+    records.forEach(record => {
+      const matches = (type === 'all' || record.dataset.publicationType === type)
+        && (month === 'all' || record.dataset.publicationMonth === month);
+      record.hidden = !matches;
+      if (matches) count++;
     });
-  });
-  year.addEventListener('change', update);
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filterType === type)));
+    months.forEach(select => { select.value = month; });
+    if (none) none.hidden = count !== 0;
+    if (status) status.textContent = count + ' record' + (count === 1 ? '' : 's') + ' shown.';
+    const query = new URLSearchParams();
+    if (type !== 'all') query.set('type', type);
+    if (month !== 'all') query.set('month', month);
+    const suffix = query.toString();
+    window.history.replaceState(null, '', window.location.pathname + (suffix ? '?' + suffix : '') + window.location.hash);
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    type = button.dataset.filterType;
+    render();
+  }));
+  months.forEach(select => select.addEventListener('change', () => {
+    month = select.value;
+    render();
+  }));
+  render();
 })();

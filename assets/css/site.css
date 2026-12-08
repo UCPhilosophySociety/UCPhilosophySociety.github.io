@@ -48,6 +48,7 @@ h3 { font-size: 1.22rem; margin-bottom: .45rem; }
 p { margin-bottom: 1rem; }
 [hidden] { display: none !important; }
 .site-shell { width: min(100%, 760px); margin: 0 auto; padding: 0 18px; }
+.site-shell--wide { width: min(100%, 1060px); }
 .skip-link { position: absolute; transform: translateY(-150%); background: var(--button-bg); color: var(--button-text); z-index: 9; padding: .7rem 1rem; }
 .skip-link:focus { transform: translateY(0); }
 /* A bookish, uncluttered header: mark plus a single archive link. */
@@ -150,3 +151,34 @@ select { min-width: 10rem; }
   .general-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Event archive: compact on phones, reference sidebar on larger screens. */
+.event-detail-section { padding: 1.2rem 0; border-top: 1px solid var(--line); }
+.event-detail-section:first-of-type { margin-top: 1.35rem; }
+.event-detail-section h2 { margin-bottom: .75rem; }
+.event-detail-section .prose p:last-child { margin-bottom: 0; }
+.demo-notice { display: inline-block; padding: .4rem .6rem; border: 1px solid var(--warm); color: var(--text); font: 750 .77rem/1.4 var(--interface-font); }
+.archive-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.65rem; padding-bottom: 2rem; }
+.archive-main { min-width: 0; }
+.archive-main h2 { margin-bottom: 1rem; }
+.archive-side { min-width: 0; }
+.archive-side-inner { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.archive-side-label { display: block; margin-bottom: .55rem; font: 750 .85rem/1.35 var(--interface-font); }
+.archive-admin-promo h3 { font-size: 1.1rem; }
+.archive-admin-promo p { font-size: .93rem; color: var(--muted); }
+.archive-desktop-month { display: none; }
+.archive-mobile-month { display: flex; align-items: center; gap: .75rem; font-size: .88rem; }
+.archive-mobile-month select { min-width: 0; max-width: 100%; }
+.archive-status { font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
+.publication-item { overflow-wrap: anywhere; }
+.publication-item h3 { line-height: 1.33; }
+.publication-item--recap .pub-type { border-color: var(--warm); }
+.publication-item--contribution .pub-type { border-color: var(--editorial); }
+.publication-item--policy .pub-type { border-color: var(--newsletter); }
+@media (min-width: 720px) {
+  .archive-layout { grid-template-columns: minmax(0, 1fr) 240px; gap: 2.4rem; }
+  .archive-side-inner { border-top: 0; border-left: 1px solid var(--line); padding-top: .35rem; padding-left: 1.5rem; }
+  .archive-desktop-month { display: block; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 1.45rem; }
+  .archive-desktop-month select { width: 100%; min-width: 0; }
+  .archive-mobile-month { display: none; }
+}

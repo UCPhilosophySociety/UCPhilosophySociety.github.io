@@ -1,0 +1,12 @@
+---
+layout: default
+section: publications
+---
+<article class="publication page-section">
+  <p class="eyebrow"><a href="{{ '/publications/administration/' | relative_url }}">Society administration</a> / {{ page.type | default: 'record' | replace: '-', ' ' | capitalize }}</p>
+  {% if page.demo %}<p class="demo-notice">DEMONSTRATION ONLY — not an adopted Society document.</p>{% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  <p class="publication-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>{% if page.author %} · {{ page.author | escape }}{% endif %}</p>
+  <div class="prose">{{ content }}</div>
+  <p class="back-link"><a href="{{ '/publications/administration/' | relative_url }}">← Administrative records</a></p>
+</article>

@@ -1,0 +1,30 @@
+---
+layout: default
+section: events
+---
+<article class="event-detail page-section">
+  <p class="eyebrow"><a href="{{ '/events/' | relative_url }}">Events</a> / {{ page.date | date: '%-d %B %Y' }}</p>
+  {% if page.demo %}<p class="demo-notice">DEMONSTRATION ONLY — this event did not occur.</p>{% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  <p class="publication-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>{% if page.time and page.time != "" %} · {{ page.time | escape }}{% endif %}{% if page.location and page.location != "" %} · {{ page.location | escape }}{% endif %}</p>
+  <section aria-labelledby="event-details-heading" class="event-detail-section">
+    <h2 id="event-details-heading">Event details</h2>
+    {% if page.description and page.description != "" %}<p>{{ page.description | escape }}</p>{% endif %}
+    {% if page.host and page.host != "" %}<p class="meta">Hosted by {{ page.host | escape }}</p>{% endif %}
+  </section>
+  {% assign recap_text = content | strip %}
+  {% if recap_text != "" %}
+    <section id="recap" class="event-detail-section" aria-labelledby="recap-heading">
+      <h2 id="recap-heading">Social recap</h2>
+      <div class="prose">{{ content }}</div>
+    </section>
+  {% endif %}
+  {% assign minute_notes = page.minutes | default: '' | strip %}
+  {% if minute_notes != "" %}
+    <section id="minutes" class="event-detail-section" aria-labelledby="minutes-heading">
+      <h2 id="minutes-heading">Meeting minutes</h2>
+      <div class="prose">{{ page.minutes | markdownify }}</div>
+    </section>
+  {% endif %}
+  <p class="back-link"><a href="{{ '/events/' | relative_url }}">← All events</a></p>
+</article>

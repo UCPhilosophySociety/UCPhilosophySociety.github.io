@@ -8,22 +8,24 @@ section: events
   <h1>Events<span class="accent">.</span></h1>
   <p class="lead">Find out what's coming up and revisit the things we've done together.</p>
 </header>
-{% assign events = site.data.events.items | sort: 'date' %}
-{% assign now = site.time | date: '%s' | plus: 0 %}
+{% assign events = site.events | sort: 'date' %}
+{% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
 <section class="page-section" aria-labelledby="upcoming-heading">
   <h2 id="upcoming-heading">Upcoming events</h2>
   {% assign upcoming_count = 0 %}
   {% for event in events %}
-    {% assign moment = event.date | date: '%s' | plus: 0 %}
-    {% if moment >= now %}
-      {% assign upcoming_count = upcoming_count | plus: 1 %}
-      <article class="event-row">
-        <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
-        <h3>{{ event.title | escape }}</h3>
-        <p class="meta">{% if event.time %}{{ event.time | escape }}{% endif %}{% if event.location %}{% if event.time %} · {% endif %}{{ event.location | escape }}{% endif %}</p>
-        {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
-      </article>
-    {% endif %}
+    {% assign day = event.date | date: '%Y%m%d' | plus: 0 %}
+    {% unless event.demo %}
+      {% if day >= today %}
+        {% assign upcoming_count = upcoming_count | plus: 1 %}
+        <article class="event-row">
+          <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
+          <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
+          <p class="meta">{% if event.time %}{{ event.time | escape }}{% endif %}{% if event.location %}{% if event.time %} · {% endif %}{{ event.location | escape }}{% endif %}</p>
+          {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+        </article>
+      {% endif %}
+    {% endunless %}
   {% endfor %}
   {% if upcoming_count == 0 %}<p class="muted">No upcoming events announced yet.</p>{% endif %}
 </section>
@@ -32,15 +34,32 @@ section: events
   {% assign past_count = 0 %}
   {% assign descending = events | reverse %}
   {% for event in descending %}
-    {% assign moment = event.date | date: '%s' | plus: 0 %}
-    {% if moment < now %}
-      {% assign past_count = past_count | plus: 1 %}
-      <article class="event-row">
-        <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
-        <h3>{{ event.title | escape }}</h3>
-        {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
-      </article>
-    {% endif %}
+    {% assign day = event.date | date: '%Y%m%d' | plus: 0 %}
+    {% unless event.demo %}
+      {% if day < today %}
+        {% assign past_count = past_count | plus: 1 %}
+        <article class="event-row">
+          <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
+          <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
+          {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+        </article>
+      {% endif %}
+    {% endunless %}
   {% endfor %}
-  {% if past_count == 0 %}<p class="muted">Our event archive will grow here.</p>{% endif %}
+  {% if past_count == 0 %}<p class="muted">Our event history will grow here.</p>{% endif %}
 </section>
+{% assign demonstration_count = 0 %}
+{% for event in events %}{% if event.demo %}{% assign demonstration_count = demonstration_count | plus: 1 %}{% endif %}{% endfor %}
+{% if demonstration_count > 0 %}
+<section class="page-section" aria-labelledby="demo-heading">
+  <h2 id="demo-heading">Demo events</h2>
+  <p class="muted">Fictional sample records for testing the website. These are not real Society events.</p>
+  {% for event in events %}{% if event.demo %}
+    <article class="event-row">
+      <p class="eyebrow">EXAMPLE · {{ event.date | date: '%-d %B %Y' }}</p>
+      <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
+      {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+    </article>
+  {% endif %}{% endfor %}
+</section>
+{% endif %}

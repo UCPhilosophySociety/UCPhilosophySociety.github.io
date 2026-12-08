@@ -1,0 +1,39 @@
+---
+layout: default
+title: Society administration
+section: publications
+wide: true
+---
+<header class="page-section page-heading">
+  <p class="eyebrow"><a href="{{ '/publications/' | relative_url }}">Publications</a> / SOCIETY RECORDS</p>
+  <h1>Society <span class="accent">administration</span></h1>
+  <p class="lead">Approved institutional records, including the constitution, formal meeting minutes and governance documents.</p>
+</header>
+<section class="page-section">
+  {% assign records = site.administration | sort: 'date' | reverse %}
+  {% assign featured = records | where: 'featured', true %}
+  {% if featured.size > 0 %}
+    <h2>Current reference documents</h2>
+    {% for item in featured %}
+      <article class="publication-item">
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+        {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  {% endif %}
+  <h2>Records</h2>
+  {% if records.size > 0 %}
+    {% for item in records %}
+      <article class="publication-item">
+        <div class="publication-meta-row">
+          <span class="pub-type">{{ item.type | default: 'record' | replace: '-', ' ' | capitalize }}{% if item.demo %} · DEMO{% endif %}</span>
+          <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
+        </div>
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+        {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  {% else %}
+    <p class="muted">Approved Society records will be available here.</p>
+  {% endif %}
+</section>

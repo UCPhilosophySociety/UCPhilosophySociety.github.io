@@ -28,13 +28,13 @@ title: Home
 <section class="next-event page-section" aria-labelledby="event-heading">
   <p class="eyebrow">UP NEXT</p>
   <h2 id="event-heading">Next event</h2>
-  {% assign events = site.data.events.items | sort: 'date' %}
-  {% assign current_time = site.time | date: '%s' | plus: 0 %}
+  {% assign events = site.events | sort: 'date' %}
+  {% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
   {% assign found_event = false %}
   {% for event in events %}
-    {% assign event_time = event.date | date: '%s' | plus: 0 %}
-    {% if found_event == false and event_time >= current_time %}
-      <h3>{{ event.title | escape }}</h3>
+    {% assign event_day = event.date | date: '%Y%m%d' | plus: 0 %}
+    {% if found_event == false and event.demo != true and event_day >= today %}
+      <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
       <p class="meta"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time>{% if event.time %} · {{ event.time | escape }}{% endif %}{% if event.location %} · {{ event.location | escape }}{% endif %}</p>
       {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
       {% assign found_event = true %}
