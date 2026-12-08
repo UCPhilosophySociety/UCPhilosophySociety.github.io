@@ -19,7 +19,7 @@
       }
     }());
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -49,6 +49,6 @@
       <button type="button" class="theme-toggle" id="theme-toggle">Light mode</button>
     </footer>
   </div>
-  <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
