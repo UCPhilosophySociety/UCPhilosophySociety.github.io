@@ -156,6 +156,11 @@ select { min-width: 10rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Event archive: compact on phones, reference sidebar on larger screens. */
+.archive-heading { border-bottom: 0; }
+.archive-layout { --archive-divider: #ffffff; }
+html[data-theme="light"] .archive-layout { --archive-divider: #181818; }
+.archive-main .publication-item { border-top: 0; }
+.archive-main .publication-item:not([hidden]) ~ .publication-item:not([hidden]) { border-top: 1px solid var(--archive-divider); }
 .event-detail-section { padding: 1.2rem 0; border-top: 1px solid var(--line); }
 .event-detail-section:first-of-type { margin-top: 1.35rem; }
 .event-detail-section h2 { margin-bottom: .75rem; }
@@ -165,7 +170,7 @@ select { min-width: 10rem; }
 .archive-main { min-width: 0; }
 .archive-main h2 { margin-bottom: 1rem; }
 .archive-side { min-width: 0; }
-.archive-side-inner { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.archive-side-inner { padding-top: .4rem; }
 .archive-side-label { display: block; margin-bottom: .55rem; font: 750 .85rem/1.35 var(--interface-font); }
 .archive-admin-promo h3 { font-size: 1.1rem; }
 .archive-admin-promo p { font-size: .93rem; color: var(--muted); }
@@ -181,8 +186,9 @@ select { min-width: 10rem; }
 .publication-item--policy .pub-type { border-color: #b68ae8; }
 @media (min-width: 720px) {
   .archive-layout { grid-template-columns: minmax(0, 1fr) 240px; gap: 2.4rem; }
-  .archive-side-inner { border-top: 0; border-left: 1px solid var(--line); padding-top: .35rem; padding-left: 1.5rem; }
-  .archive-desktop-month { display: block; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 1.45rem; }
+  .archive-side { border-left: 1px solid var(--archive-divider); padding-left: 1.5rem; }
+  .archive-side-inner { position: sticky; top: 1.25rem; padding-top: .35rem; max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+  .archive-desktop-month { display: block; margin-bottom: 1.65rem; }
   .archive-desktop-month select { width: 100%; min-width: 0; }
   .archive-mobile-month { display: none; }
 }
