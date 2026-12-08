@@ -48,7 +48,7 @@ h3 { font-size: 1.22rem; margin-bottom: .45rem; }
 p { margin-bottom: 1rem; }
 [hidden] { display: none !important; }
 .site-shell { width: min(100%, 760px); margin: 0 auto; padding: 0 18px; }
-.skip-link { position: absolute; transform: translateY(-150%); background: var(--accent); color: #161616; z-index: 9; padding: .7rem 1rem; }
+.skip-link { position: absolute; transform: translateY(-150%); background: var(--button-bg); color: var(--button-text); z-index: 9; padding: .7rem 1rem; }
 .skip-link:focus { transform: translateY(0); }
 /* A bookish, uncluttered header: mark plus a single archive link. */
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding-top: .95rem; }
