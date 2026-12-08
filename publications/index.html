@@ -48,7 +48,7 @@ wide: true
           {% assign event_day = item.date | date: '%Y%m%d' | plus: 0 %}
           {% if item.demo or event_day < today %}
             {% assign minutes_content = item.minutes | default: '' | strip %}
-            <article class="publication-item publication-item--event" data-publication-type="event" data-publication-month="{{ item.date | date: '%Y-%m' }}">
+            <article class="publication-item publication-item--event{% if minutes_content != "" %} publication-item--with-minutes{% endif %}" data-publication-type="event" data-publication-month="{{ item.date | date: '%Y-%m' }}">
               <div class="publication-meta-row">
                 <div class="publication-kind">
                   <span class="pub-type">Event{% if item.demo %} · DEMO{% endif %}</span>

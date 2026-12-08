@@ -1,5 +1,5 @@
 ---
-title: "[DEMO] PhilSoc Newsletter — November"
+title: "PhilSoc Newsletter — November"
 date: 2026-11-20
 type: newsletter
 author: "Example editor"

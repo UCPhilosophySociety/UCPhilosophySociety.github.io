@@ -1,5 +1,5 @@
 ---
-title: "[DEMO] Guest Speaker: What Is an Argument?"
+title: "Guest Speaker: What Is an Argument?"
 date: 2026-12-02
 time: "5:30 pm (example)"
 location: "Example lecture room — not booked"

@@ -16,11 +16,11 @@ If Society business was recorded, optionally add a `minutes: |` block in the eve
 
 **Approved administrative records:** Copy `_templates/administration.md` into `_administration/`. These have a separate, secondary archive at `/publications/administration/`. Use `featured: true` only for genuinely current important documents (for example, an adopted constitution). This archive is public: do not store internal-only documents here.
 
-The Social Publications page shows **Events, Newsletters and Contributions**, filtered by **month and year together** (e.g. November 2026). Event records are listed once each, with an automatic `Minutes included` label only when minutes exist. On desktop it has an administrative sidebar and on mobile a simple administrative link below the main archive. The month/type filters accept shareable URLs such as `/publications/?type=event&month=2026-11`.
+The Social Publications page shows **Events, Newsletters and Contributions**, filtered by **month and year together** (e.g. November 2026). Event records are listed once each. Orange event labels turn yellow and gain the `Minutes included` marker when minutes exist. Newsletter labels are light blue and policy labels are purple. Demonstration records retain their disclosures but use ordinary titles. On desktop it has an administrative sidebar and on mobile a simple administrative link below the main archive. The month/type filters accept shareable URLs such as `/publications/?type=event&month=2026-11`.
 
 ## Demonstration content
 
-Files containing `demo: true` and `[DEMO]` are FICTIONAL test data, not real events or official records. The Events page lists them separately as demo events, and the home page ignores them. The Publications archive deliberately shows demo entries so the filters can be tested. Before promotion, **delete the sample Markdown files** under `_events/`, `_publications/` and `_administration/` once the real records are ready.
+Files containing `demo: true` are FICTIONAL test data, not real events or official records. The Events page lists them separately as demo events, and the home page ignores them. The Publications archive deliberately shows demo entries so the filters can be tested. Before promotion, **delete the sample Markdown files** under `_events/`, `_publications/` and `_administration/` once the real records are ready.
 
 ## Transcript storage and handover
 

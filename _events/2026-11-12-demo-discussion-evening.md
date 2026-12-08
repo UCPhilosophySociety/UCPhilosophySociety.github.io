@@ -1,5 +1,5 @@
 ---
-title: "[DEMO] Discussion & Board Games Evening"
+title: "Discussion & Board Games Evening"
 date: 2026-11-12
 time: "6:00 pm (example)"
 location: "Example venue — not booked"

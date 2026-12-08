@@ -1,5 +1,5 @@
 ---
-title: "[DEMO] Editorial process outline"
+title: "Editorial process outline"
 date: 2026-11-01
 type: policy
 author: "Demonstration only"

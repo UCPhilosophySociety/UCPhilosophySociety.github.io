@@ -15,7 +15,8 @@ wide: true
   {% if featured.size > 0 %}
     <h2>Current reference documents</h2>
     {% for item in featured %}
-      <article class="publication-item">
+      <article class="publication-item publication-item--{{ item.type | default: 'record' | slugify }}">
+        <div class="publication-meta-row"><span class="pub-type">{{ item.type | default: 'record' | replace: '-', ' ' | capitalize }}{% if item.demo %} · DEMO{% endif %}</span></div>
         <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
         {% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
       </article>
@@ -24,7 +25,7 @@ wide: true
   <h2>Records</h2>
   {% if records.size > 0 %}
     {% for item in records %}
-      <article class="publication-item">
+      <article class="publication-item publication-item--{{ item.type | default: 'record' | slugify }}">
         <div class="publication-meta-row">
           <span class="pub-type">{{ item.type | default: 'record' | replace: '-', ' ' | capitalize }}{% if item.demo %} · DEMO{% endif %}</span>
           <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
