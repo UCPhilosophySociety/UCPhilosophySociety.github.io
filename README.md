@@ -1,6 +1,6 @@
 # UC Philosophy Society website — draft
 
-This website is published from `main`; `site-draft` remains available for trying subsequent edits. The mobile-first homepage has the logo, Society name and **Publications** link on one top row, then "What are we about?", "Meet the Society", Latest announcement, and a traditional boxed Next event card. The About and Events pages are reached through the relevant homepage links. The site uses a solid dark background, warm logo colours, a system e-book-style serif font (Iowan Old Style with serif fallbacks) for headings and reading, and straightforward sans-serif navigation. The yellow announcement asterisk remains. There are no blur effects or background images.
+This website is published from `main`; `site-draft` remains available for trying subsequent edits. The mobile-first homepage has the logo, Society name and **Publications** link on one top row, then "What are we about?", "Meet the Society", Latest announcement, and a traditional boxed Next event card. The About and Events pages are reached through the relevant homepage links. The site has the earlier soft system sans-serif font. Dark mode retains the charcoal background. Light mode uses a white background, dark text and the alternative Society logo. Appearance follows the visitor's device preference until they choose a mode with the footer button; that choice is saved. The announcement's yellow eight-point asterisk is drawn as SVG to avoid emoji differences between devices. There are no blur effects or background images.
 
 ## Content editing
 
@@ -34,4 +34,4 @@ The archive filters by type and year automatically, and empty filters return a c
 
 The published website is served from the `main` branch using standard GitHub Pages Jekyll (no external packages or build tooling). The `site-draft` branch is retained to workshop future revisions. After approval, fast-forward `main` to the reviewed draft commit.
 
-The logo at `assets/images/philsoc-logo.png` is an optimised 160px copy of the artwork supplied for this site. Keep the original artwork as the master if a larger asset is needed in future.
+The dark logo is at `assets/images/philsoc-logo.png`, and the light-background alternative at `assets/images/philsoc-logo-light.webp`. Keep the original supplied artwork as the master if larger assets are required.

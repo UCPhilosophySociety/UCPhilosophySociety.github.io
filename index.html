@@ -12,7 +12,7 @@ title: Home
 <section class="home-announcement page-section" aria-labelledby="announcement-heading">
   <div class="section-heading">
     <h2 id="announcement-heading">Latest announcement</h2>
-    <span class="section-marker" aria-hidden="true">✳</span>
+    <span class="section-marker" aria-hidden="true"><svg class="announcement-asterisk" viewBox="0 0 32 32" width="27" height="27" focusable="false"><path d="M16 2v28M2 16h28M6 6l20 20M26 6L6 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
   </div>
   {% assign announcement = site.data.announcement %}
   {% if announcement.title and announcement.title != "" %}
