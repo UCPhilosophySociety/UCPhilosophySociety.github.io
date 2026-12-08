@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151516">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <title>{% if page.title and page.title != 'Home' %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/images/philsoc-logo.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="UC Philosophy Society — Home">
+        <img class="brand-icon" src="{{ '/assets/images/philsoc-logo.png' | relative_url }}" width="64" height="64" alt="">
+        <span class="brand-name"><span class="brand-uc">UC</span> <span class="brand-highlight">Philosophy</span><span class="brand-society">Society</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="{{ '/about/' | relative_url }}"{% if page.section == 'about' %} aria-current="page"{% endif %}>About Us</a>
+        <a href="{{ '/events/' | relative_url }}"{% if page.section == 'events' %} aria-current="page"{% endif %}>Events</a>
+        <a href="{{ '/publications/' | relative_url }}"{% if page.section == 'publications' %} aria-current="page"{% endif %}>Publications</a>
+      </nav>
+    </header>
+    <main id="main-content">{{ content }}</main>
+    <footer class="site-footer">
+      <span>UC Philosophy Society</span>
+      <a href="{{ '/' | relative_url }}">Back to home ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

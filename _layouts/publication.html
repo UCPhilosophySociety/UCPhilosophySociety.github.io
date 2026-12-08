@@ -1,0 +1,11 @@
+---
+layout: default
+section: publications
+---
+<article class="publication page-section">
+  <p class="eyebrow"><a href="{{ '/publications/' | relative_url }}">Publications</a> / {{ page.type | default: 'other' | replace: '-', ' ' | capitalize }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="publication-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>{% if page.author %} · {{ page.author | escape }}{% endif %}</p>
+  <div class="prose">{{ content }}</div>
+  <p class="back-link"><a href="{{ '/publications/' | relative_url }}">← Back to publications</a></p>
+</article>

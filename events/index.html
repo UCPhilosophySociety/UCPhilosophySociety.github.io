@@ -1,0 +1,46 @@
+---
+layout: default
+title: Events
+section: events
+---
+<header class="page-section page-heading">
+  <p class="eyebrow">GET TOGETHER</p>
+  <h1>Events<span class="accent">.</span></h1>
+  <p class="lead">Find out what's coming up and revisit the things we've done together.</p>
+</header>
+{% assign events = site.data.events.items | sort: 'date' %}
+{% assign now = site.time | date: '%s' | plus: 0 %}
+<section class="page-section" aria-labelledby="upcoming-heading">
+  <h2 id="upcoming-heading">Upcoming events</h2>
+  {% assign upcoming_count = 0 %}
+  {% for event in events %}
+    {% assign moment = event.date | date: '%s' | plus: 0 %}
+    {% if moment >= now %}
+      {% assign upcoming_count = upcoming_count | plus: 1 %}
+      <article class="event-row">
+        <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
+        <h3>{{ event.title | escape }}</h3>
+        <p class="meta">{% if event.time %}{{ event.time | escape }}{% endif %}{% if event.location %}{% if event.time %} · {% endif %}{{ event.location | escape }}{% endif %}</p>
+        {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+      </article>
+    {% endif %}
+  {% endfor %}
+  {% if upcoming_count == 0 %}<p class="muted">No upcoming events announced yet.</p>{% endif %}
+</section>
+<section class="page-section" aria-labelledby="past-heading">
+  <h2 id="past-heading">Past events</h2>
+  {% assign past_count = 0 %}
+  {% assign descending = events | reverse %}
+  {% for event in descending %}
+    {% assign moment = event.date | date: '%s' | plus: 0 %}
+    {% if moment < now %}
+      {% assign past_count = past_count | plus: 1 %}
+      <article class="event-row">
+        <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
+        <h3>{{ event.title | escape }}</h3>
+        {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+      </article>
+    {% endif %}
+  {% endfor %}
+  {% if past_count == 0 %}<p class="muted">Our event archive will grow here.</p>{% endif %}
+</section>

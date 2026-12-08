@@ -1,0 +1,16 @@
+# People with featured: true get larger profiles.
+# People with featured: false get small photo/name/pronouns cards.
+# Example:
+# members:
+#   - name: "Example Name"
+#     pronouns: "they/them"
+#     role: "President"
+#     featured: true
+#     image: "/assets/images/president.jpg"
+#     bio: "Short introduction."
+#   - name: "Example Name"
+#     pronouns: "she/her"
+#     role: "General Executive"
+#     featured: false
+#     image: ""
+members: []

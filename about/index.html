@@ -1,0 +1,55 @@
+---
+layout: default
+title: About Us
+section: about
+---
+<header class="page-section page-heading">
+  <p class="eyebrow">THE PEOPLE AND THE PURPOSE</p>
+  <h1>About <span class="accent">Us</span></h1>
+  <p class="lead">{{ site.data.site.purpose | escape }}</p>
+</header>
+<section class="page-section" aria-labelledby="exec-heading">
+  <h2 id="exec-heading">Our Exec</h2>
+  {% assign members = site.data.executive.members %}
+  {% assign featured = members | where: 'featured', true %}
+  {% assign general = members | where: 'featured', false %}
+  {% if members.size == 0 %}
+    <p class="muted">Executive profiles are coming soon.</p>
+  {% else %}
+    {% for person in featured %}
+      <article class="featured-person">
+        {% if person.image and person.image != "" %}
+          <img src="{{ person.image | relative_url }}" alt="Portrait of {{ person.name | escape }}" loading="lazy" width="112" height="112">
+        {% else %}
+          <div class="portrait-empty" aria-hidden="true">✳</div>
+        {% endif %}
+        <div>
+          <p class="eyebrow">{{ person.role | escape }}</p>
+          <h3>{{ person.name | escape }}</h3>
+          {% if person.pronouns %}<p class="meta">{{ person.pronouns | escape }}</p>{% endif %}
+          {% if person.bio %}<p>{{ person.bio | escape }}</p>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+    {% if general.size > 0 %}
+      <h3 class="subheading">General Executive</h3>
+      <div class="general-grid">
+        {% for person in general %}
+          <article class="general-person">
+            {% if person.image and person.image != "" %}
+              <img src="{{ person.image | relative_url }}" alt="Portrait of {{ person.name | escape }}" loading="lazy" width="96" height="96">
+            {% else %}
+              <div class="portrait-empty" aria-hidden="true">✳</div>
+            {% endif %}
+            <h4>{{ person.name | escape }}</h4>
+            {% if person.pronouns %}<p class="meta">{{ person.pronouns | escape }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+</section>
+<section class="page-section" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Get involved</h2>
+  <p>{{ site.data.site.contact_text | escape }}</p>
+</section>

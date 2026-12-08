@@ -1,0 +1,45 @@
+---
+layout: default
+title: Home
+---
+<section class="home-intro page-section" aria-labelledby="about-heading">
+  <p class="eyebrow">HELLO, AND WELCOME</p>
+  <h1 id="about-heading">What are we <span class="accent">about?</span></h1>
+  <p class="lead">{{ site.data.site.introduction | escape }}</p>
+  <a class="text-link meet-link" href="{{ '/about/' | relative_url }}">Meet the Society <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="home-announcement page-section" aria-labelledby="announcement-heading">
+  <div class="section-heading">
+    <h2 id="announcement-heading">Latest announcement</h2>
+    <span class="section-marker" aria-hidden="true">✳</span>
+  </div>
+  {% assign announcement = site.data.announcement %}
+  {% if announcement.title and announcement.title != "" %}
+    <h3>{{ announcement.title | escape }}</h3>
+    {% if announcement.date and announcement.date != "" %}<p class="meta"><time datetime="{{ announcement.date | date: '%Y-%m-%d' }}">{{ announcement.date | date: '%-d %B %Y' }}</time></p>{% endif %}
+    <p>{{ announcement.body | escape }}</p>
+    {% if announcement.link and announcement.link != "" %}<a class="text-link" href="{{ announcement.link | relative_url }}">{{ announcement.link_text | default: 'Read more' | escape }} →</a>{% endif %}
+  {% else %}
+    <p class="muted">Society news and announcements will appear here.</p>
+  {% endif %}
+</section>
+
+<section class="next-event page-section" aria-labelledby="event-heading">
+  <p class="eyebrow">UP NEXT</p>
+  <h2 id="event-heading">Next event</h2>
+  {% assign events = site.data.events.items | sort: 'date' %}
+  {% assign current_time = site.time | date: '%s' | plus: 0 %}
+  {% assign found_event = false %}
+  {% for event in events %}
+    {% assign event_time = event.date | date: '%s' | plus: 0 %}
+    {% if found_event == false and event_time >= current_time %}
+      <h3>{{ event.title | escape }}</h3>
+      <p class="meta"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time>{% if event.time %} · {{ event.time | escape }}{% endif %}{% if event.location %} · {{ event.location | escape }}{% endif %}</p>
+      {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+      {% assign found_event = true %}
+    {% endif %}
+  {% endfor %}
+  {% unless found_event %}<p>Nothing scheduled publicly just yet. Watch this space.</p>{% endunless %}
+  <a class="event-link" href="{{ '/events/' | relative_url }}">Explore events <span aria-hidden="true">→</span></a>
+</section>

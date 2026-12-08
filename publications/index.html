@@ -1,0 +1,55 @@
+---
+layout: default
+title: Publications
+section: publications
+---
+<header class="page-section page-heading">
+  <p class="eyebrow">OUR PAPER TRAIL</p>
+  <h1>Publications<span class="accent">.</span></h1>
+  <p class="lead">Newsletters, meeting notes, editorials and other things worth keeping.</p>
+</header>
+<section class="page-section" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">Archive</h2>
+  {% assign posts = site.publications | sort: 'date' | reverse %}
+  {% if posts.size > 0 %}
+    <div class="publication-controls">
+      <div class="filter-types" aria-label="Filter publications by type">
+        <button class="filter-button" type="button" data-filter-type="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-filter-type="minutes" aria-pressed="false">Minutes</button>
+        <button class="filter-button" type="button" data-filter-type="newsletter" aria-pressed="false">Newsletters</button>
+        <button class="filter-button" type="button" data-filter-type="editorial" aria-pressed="false">Editorials</button>
+        <button class="filter-button" type="button" data-filter-type="other" aria-pressed="false">Other</button>
+      </div>
+      <label class="filter-year-label" for="publication-year">Year
+        <select id="publication-year">
+          <option value="all">All years</option>
+          {% assign seen_years = '|' %}
+          {% for post in posts %}
+            {% assign year = post.date | date: '%Y' %}
+            {% assign key = '|' | append: year | append: '|' %}
+            {% unless seen_years contains key %}
+              <option value="{{ year }}">{{ year }}</option>
+              {% assign seen_years = seen_years | append: year | append: '|' %}
+            {% endunless %}
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div id="publication-items">
+      {% for post in posts %}
+        <article class="publication-item publication-item--{{ post.type | default: 'other' | slugify }}" data-publication-type="{{ post.type | default: 'other' | downcase }}" data-publication-year="{{ post.date | date: '%Y' }}">
+          <div class="publication-meta-row">
+            <span class="pub-type">{{ post.type | default: 'other' | replace: '-', ' ' | capitalize }}</span>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time>
+          </div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          {% if post.summary %}<p>{{ post.summary | escape }}</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <p id="no-results" class="muted" hidden>No publications match these filters.</p>
+  {% else %}
+    <p class="muted">The archive is ready. Publications will appear here as they're added.</p>
+  {% endif %}
+</section>
+<script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

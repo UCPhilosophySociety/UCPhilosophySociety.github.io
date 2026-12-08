@@ -1,0 +1,9 @@
+# Add upcoming and past events below. Dates must be YYYY-MM-DD.
+# Example:
+# items:
+#   - title: "Discussion Evening"
+#     date: 2027-02-18
+#     time: "6:00 pm"
+#     location: "Room to be confirmed"
+#     description: "A casual discussion."
+items: []
