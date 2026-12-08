@@ -24,12 +24,18 @@
       </nav>
     </header>
     <main id="main-content">{{ content }}</main>
-    {% unless page.hide_footer %}
-    <footer class="site-footer">
-      <span>UC Philosophy Society</span>
-      <a href="{{ '/' | relative_url }}">Back to home ↑</a>
+    <footer class="site-footer" aria-label="Society contact details">
+      <span class="site-footer-label">Contact PhilSoc</span>
+      <div class="footer-contacts">
+        {% assign email = site.data.site.contact_email %}
+        {% assign phone = site.data.site.contact_phone %}
+        {% if email and email != "" %}<a href="mailto:{{ email | escape }}">{{ email | escape }}</a>{% endif %}
+        {% if phone and phone != "" %}<a href="tel:{{ phone | remove: ' ' | remove: '-' | escape }}">{{ phone | escape }}</a>{% endif %}
+        {% unless email and email != "" or phone and phone != "" %}
+          <span>Phone and email to be added</span>
+        {% endunless %}
+      </div>
     </footer>
-    {% endunless %}
   </div>
 </body>
 </html>
