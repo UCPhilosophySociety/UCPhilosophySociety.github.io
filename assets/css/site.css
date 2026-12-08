@@ -53,7 +53,7 @@ main { padding-top: 1.25rem; }
 .meta { font-size: .88rem; }
 .home-announcement { padding-top: 1.2rem; padding-bottom: 1.2rem; }
 .home-announcement p:last-child { margin-bottom: 0; }
-.next-event { margin: 1.45rem 0 1.35rem; padding: 1.2rem 1.15rem 1.25rem; border: 2px solid var(--accent); background: var(--paper); }
+.next-event.page-section { margin: 1.45rem 0 1.35rem; padding: 1.2rem 1.15rem 1.25rem; border: 2px solid var(--accent); background: var(--paper); }
 .next-event h2 { margin-bottom: .75rem; }
 .next-event .eyebrow { margin-bottom: .3rem; }
 .next-event .meta { margin-bottom: .8rem; }
