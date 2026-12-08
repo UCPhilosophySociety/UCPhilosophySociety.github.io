@@ -119,10 +119,6 @@ main { padding-top: .4rem; }
 .filter-types { display: flex; flex-wrap: wrap; gap: .42rem; }
 .filter-button, select { font-family: var(--interface-font); appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 0; padding: .45rem .65rem; color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; min-height: 42px; }
 .filter-button[aria-pressed="true"] { border-color: var(--accent); color: var(--button-text); background: var(--button-bg); font-weight: 750; }
-@media (max-width: 639px) {
-  .filter-button { padding-inline: .55rem; }
-  .filter-button[aria-pressed="true"] { font-weight: inherit; }
-}
 .filter-year-label { display: flex; gap: .75rem; align-items: center; font-size: .9rem; }
 select { min-width: 10rem; }
 .publication-meta-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .45rem .75rem; color: var(--muted); font-size: .8rem; }
