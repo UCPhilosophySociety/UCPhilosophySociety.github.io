@@ -21,6 +21,8 @@ section: events
         <article class="event-row">
           <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
           <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
+          {% assign meeting_notes = event.minutes | default: '' | strip %}
+          {% if meeting_notes != "" %}<p class="event-minutes-note"><span class="minutes-marker">Minutes included</span></p>{% endif %}
           <p class="meta">{% if event.time %}{{ event.time | escape }}{% endif %}{% if event.location %}{% if event.time %} · {% endif %}{{ event.location | escape }}{% endif %}</p>
           {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
         </article>
@@ -41,6 +43,8 @@ section: events
         <article class="event-row">
           <p class="eyebrow"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time></p>
           <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
+          {% assign meeting_notes = event.minutes | default: '' | strip %}
+          {% if meeting_notes != "" %}<p class="event-minutes-note"><span class="minutes-marker">Minutes included</span></p>{% endif %}
           {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
         </article>
       {% endif %}
@@ -58,6 +62,8 @@ section: events
     <article class="event-row">
       <p class="eyebrow">EXAMPLE · {{ event.date | date: '%-d %B %Y' }}</p>
       <h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3>
+          {% assign meeting_notes = event.minutes | default: '' | strip %}
+          {% if meeting_notes != "" %}<p class="event-minutes-note"><span class="minutes-marker">Minutes included</span></p>{% endif %}
       {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
     </article>
   {% endif %}{% endfor %}

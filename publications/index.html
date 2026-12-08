@@ -7,30 +7,34 @@ wide: true
 <header class="page-section page-heading">
   <p class="eyebrow">OUR PAPER TRAIL</p>
   <h1>Publications<span class="accent">.</span></h1>
-  <p class="lead">Minutes, newsletters and recaps from the life of the Society.</p>
+  <p class="lead">Events, newsletters and writing from the life of the Society.</p>
 </header>
 {% assign archive = site.events | concat: site.publications | sort: 'date' | reverse %}
+{% assign today = site.time | date: '%Y%m%d' | plus: 0 %}
 <div class="archive-layout">
   <section class="archive-main" aria-labelledby="archive-heading">
     <h2 id="archive-heading">Social archive</h2>
     <div class="publication-controls">
       <div class="filter-types" aria-label="Filter publications by type">
         <button class="filter-button" type="button" data-filter-type="all" aria-pressed="true">All</button>
-        <button class="filter-button" type="button" data-filter-type="minutes" aria-pressed="false">Minutes</button>
+        <button class="filter-button" type="button" data-filter-type="event" aria-pressed="false">Events</button>
         <button class="filter-button" type="button" data-filter-type="newsletter" aria-pressed="false">Newsletters</button>
-        <button class="filter-button" type="button" data-filter-type="recap" aria-pressed="false">Recaps</button>
+        <button class="filter-button" type="button" data-filter-type="contribution" aria-pressed="false">Contributions</button>
       </div>
       <label class="archive-mobile-month" for="publication-month-mobile">Month
         <select id="publication-month-mobile" data-month-filter>
           <option value="all">All months</option>
           {% assign known_months_mobile = '|' %}
           {% for item in archive %}
-            {% assign month_value = item.date | date: '%Y-%m' %}
-            {% assign month_key = '|' | append: month_value | append: '|' %}
-            {% unless known_months_mobile contains month_key %}
-              <option value="{{ month_value }}">{{ item.date | date: '%B %Y' }}</option>
-              {% assign known_months_mobile = known_months_mobile | append: month_value | append: '|' %}
-            {% endunless %}
+            {% assign item_day = item.date | date: '%Y%m%d' | plus: 0 %}
+            {% if item.collection != 'events' or item.demo or item_day < today %}
+              {% assign month_value = item.date | date: '%Y-%m' %}
+              {% assign month_key = '|' | append: month_value | append: '|' %}
+              {% unless known_months_mobile contains month_key %}
+                <option value="{{ month_value }}">{{ item.date | date: '%B %Y' }}</option>
+                {% assign known_months_mobile = known_months_mobile | append: month_value | append: '|' %}
+              {% endunless %}
+            {% endif %}
           {% endfor %}
         </select>
       </label>
@@ -41,26 +45,19 @@ wide: true
         {% assign is_event = false %}
         {% if item.collection == 'events' %}{% assign is_event = true %}{% endif %}
         {% if is_event %}
-          {% assign minutes_content = item.minutes | default: '' | strip %}
-          {% assign recap_content = item.content | strip %}
-          {% if minutes_content != "" %}
-            <article class="publication-item publication-item--minutes" data-publication-type="minutes" data-publication-month="{{ item.date | date: '%Y-%m' }}">
+          {% assign event_day = item.date | date: '%Y%m%d' | plus: 0 %}
+          {% if item.demo or event_day < today %}
+            {% assign minutes_content = item.minutes | default: '' | strip %}
+            <article class="publication-item publication-item--event" data-publication-type="event" data-publication-month="{{ item.date | date: '%Y-%m' }}">
               <div class="publication-meta-row">
-                <span class="pub-type">Minutes{% if item.demo %} · DEMO{% endif %}</span>
+                <div class="publication-kind">
+                  <span class="pub-type">Event{% if item.demo %} · DEMO{% endif %}</span>
+                  {% if minutes_content != "" %}<span class="minutes-marker">Minutes included</span>{% endif %}
+                </div>
                 <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
               </div>
-              <h3><a href="{{ item.url | relative_url }}#minutes">{{ item.title | escape }} — Meeting minutes</a></h3>
-              <p>{{ item.minutes_summary | default: 'Organisational notes and matters raised at this gathering.' | escape }}</p>
-            </article>
-          {% endif %}
-          {% if recap_content != "" %}
-            <article class="publication-item publication-item--recap" data-publication-type="recap" data-publication-month="{{ item.date | date: '%Y-%m' }}">
-              <div class="publication-meta-row">
-                <span class="pub-type">Recap{% if item.demo %} · DEMO{% endif %}</span>
-                <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %B %Y' }}</time>
-              </div>
-              <h3><a href="{{ item.url | relative_url }}#recap">{{ item.title | escape }} — Social recap</a></h3>
-              <p>{{ item.recap_summary | default: item.description | default: 'Reflections and memories from the event.' | escape }}</p>
+              <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+              {% if item.description %}<p>{{ item.description | escape }}</p>{% elsif item.recap_summary %}<p>{{ item.recap_summary | escape }}</p>{% endif %}
             </article>
           {% endif %}
         {% else %}
@@ -87,12 +84,15 @@ wide: true
           <option value="all">All months</option>
           {% assign known_months_desktop = '|' %}
           {% for item in archive %}
-            {% assign month_value = item.date | date: '%Y-%m' %}
-            {% assign month_key = '|' | append: month_value | append: '|' %}
-            {% unless known_months_desktop contains month_key %}
-              <option value="{{ month_value }}">{{ item.date | date: '%B %Y' }}</option>
-              {% assign known_months_desktop = known_months_desktop | append: month_value | append: '|' %}
-            {% endunless %}
+            {% assign item_day = item.date | date: '%Y%m%d' | plus: 0 %}
+            {% if item.collection != 'events' or item.demo or item_day < today %}
+              {% assign month_value = item.date | date: '%Y-%m' %}
+              {% assign month_key = '|' | append: month_value | append: '|' %}
+              {% unless known_months_desktop contains month_key %}
+                <option value="{{ month_value }}">{{ item.date | date: '%B %Y' }}</option>
+                {% assign known_months_desktop = known_months_desktop | append: month_value | append: '|' %}
+              {% endunless %}
+            {% endif %}
           {% endfor %}
         </select>
       </div>

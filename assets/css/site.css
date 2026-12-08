@@ -121,7 +121,10 @@ main { padding-top: .4rem; }
 .filter-button[aria-pressed="true"] { border-color: var(--accent); color: var(--button-text); background: var(--button-bg); font-weight: 750; }
 .filter-year-label { display: flex; gap: .75rem; align-items: center; font-size: .9rem; }
 select { min-width: 10rem; }
-.publication-meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; color: var(--muted); font-size: .8rem; }
+.publication-meta-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .45rem .75rem; color: var(--muted); font-size: .8rem; }
+.publication-kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .6rem; }
+.minutes-marker { display: inline-block; border: 1px solid var(--line); padding: .1rem .4rem; color: var(--text); font-size: .72rem; font-weight: 650; white-space: nowrap; }
+.event-minutes-note { margin: .4rem 0; }
 .pub-type { color: var(--text); font-weight: 800; border-left: 4px solid var(--line); padding-left: .5rem; }
 .publication-item--minutes .pub-type { border-color: var(--minutes); }
 .publication-item--newsletter .pub-type { border-color: var(--newsletter); }
@@ -172,7 +175,7 @@ select { min-width: 10rem; }
 .archive-status { font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
 .publication-item { overflow-wrap: anywhere; }
 .publication-item h3 { line-height: 1.33; }
-.publication-item--recap .pub-type { border-color: var(--warm); }
+.publication-item--event .pub-type { border-color: var(--warm); }
 .publication-item--contribution .pub-type { border-color: var(--editorial); }
 .publication-item--policy .pub-type { border-color: var(--newsletter); }
 @media (min-width: 720px) {

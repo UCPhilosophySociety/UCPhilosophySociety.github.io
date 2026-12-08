@@ -12,6 +12,8 @@
   const params = new URLSearchParams(window.location.search);
   const allowed = new Set(buttons.map(button => button.dataset.filterType));
   let type = params.get('type') || 'all';
+  // Old shared links to recap/minutes now open the consolidated Events filter.
+  if (type === 'minutes' || type === 'recap') type = 'event';
   let month = params.get('month') || 'all';
   if (!allowed.has(type)) type = 'all';
   if (!months.some(select => Array.from(select.options).some(option => option.value === month))) month = 'all';

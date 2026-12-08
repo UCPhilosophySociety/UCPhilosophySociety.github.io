@@ -6,15 +6,17 @@ This is the live GitHub Pages Jekyll site. It is published from `main`; `site-dr
 
 **An event is one Markdown file.** Copy `_templates/event.md` to `_events/YYYY-MM-DD-title.md`. Fill in `title`, `date`, `time`, `location` and `description`. Jekyll puts it on the Events page automatically. The homepage selects the next upcoming REAL event. No extra index or calendar entry needs editing. Future-dated event documents are enabled in Jekyll so upcoming events also have working detail pages.
 
-After an event, write its recap **in the Markdown body below the front matter** (after the second `---`). If that body contains content, it automatically generates a **Recap** archive entry that links to the recap section of the event page. If the body is empty, there is no recap listing. Add text or images using ordinary Markdown.
+**Every event has exactly one entry in the social Publications archive after it takes place**, even if nobody writes a recap. Upcoming events appear on the Events page until they have occurred; demonstration events are listed in the archive for testing regardless of their example date.
 
-If there was a Society meeting, add an optional `minutes: |` block in the event's front matter (with each line indented by two spaces). It automatically generates a separate **Minutes** archive entry linking to the minutes at the end of that SAME event page. No `post: yes/no` switch is needed. `minutes_summary` and `recap_summary` are optional short descriptions for the archive. For a guest speaker with no business minutes, omit the `minutes` block entirely.
+After an event, you can add a recap as ordinary Markdown **below the front matter** (after the second `---`). If the body is blank, the event still appears in the archive, but its event page shows only the details and any available minutes. There is no recap-publishing toggle.
+
+If Society business was recorded, optionally add a `minutes: |` block in the event's front matter (indent each line by two spaces). The **same event** is marked `Minutes included` in the Publications archive and Events listing, and the minutes appear at the end of its event page. The event is never duplicated in the archive. A guest lecture with no minutes simply has no such marker.
 
 **Newsletter or independent member writing:** Copy `_templates/publication.md` to `_publications/YYYY-MM-DD-title.md`. Use `type: newsletter` for newsletters and `type: contribution` for member work. A regular independent publication doesn't need an event.
 
 **Approved administrative records:** Copy `_templates/administration.md` into `_administration/`. These have a separate, secondary archive at `/publications/administration/`. Use `featured: true` only for genuinely current important documents (for example, an adopted constitution). This archive is public: do not store internal-only documents here.
 
-The Social Publications page shows Minutes, Newsletters and Recaps, filtered by **month and year together** (e.g. November 2026). On desktop it has an administrative sidebar and on mobile a simple administrative link below the main archive. The month/type filters accept shareable URLs such as `/publications/?type=minutes&month=2026-11`.
+The Social Publications page shows **Events, Newsletters and Contributions**, filtered by **month and year together** (e.g. November 2026). Event records are listed once each, with an automatic `Minutes included` label only when minutes exist. On desktop it has an administrative sidebar and on mobile a simple administrative link below the main archive. The month/type filters accept shareable URLs such as `/publications/?type=event&month=2026-11`.
 
 ## Demonstration content
 
