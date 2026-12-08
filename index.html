@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Home
+hide_footer: true
 ---
 <section class="home-intro page-section" aria-labelledby="about-heading">
   <p class="eyebrow">HELLO, AND WELCOME</p>
@@ -31,15 +32,28 @@ title: Home
   {% assign events = site.data.events.items | sort: 'date' %}
   {% assign current_time = site.time | date: '%s' | plus: 0 %}
   {% assign found_event = false %}
+  {% assign next_event_image = '' %}
+  {% assign next_event_image_alt = '' %}
+  {% assign next_event_title = '' %}
   {% for event in events %}
     {% assign event_time = event.date | date: '%s' | plus: 0 %}
     {% if found_event == false and event_time >= current_time %}
       <h3>{{ event.title | escape }}</h3>
       <p class="meta"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%-d %B %Y' }}</time>{% if event.time %} · {{ event.time | escape }}{% endif %}{% if event.location %} · {{ event.location | escape }}{% endif %}</p>
       {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+      {% assign next_event_image = event.image | default: '' %}
+      {% assign next_event_image_alt = event.image_alt | default: '' %}
+      {% assign next_event_title = event.title %}
       {% assign found_event = true %}
     {% endif %}
   {% endfor %}
   {% unless found_event %}<p>Nothing scheduled publicly just yet. Watch this space.</p>{% endunless %}
-  <a class="event-link" href="{{ '/events/' | relative_url }}">Explore events <span aria-hidden="true">→</span></a>
+  <div class="event-bottom">
+    <a class="event-link" href="{{ '/events/' | relative_url }}">Explore events <span aria-hidden="true">→</span></a>
+    {% if next_event_image != '' %}
+      <img class="event-thumbnail" src="{{ next_event_image | relative_url }}" alt="{{ next_event_image_alt | default: next_event_title | escape }}" loading="lazy" width="132" height="108">
+    {% else %}
+      <div class="event-thumbnail event-thumbnail--placeholder" aria-hidden="true"><span>✳</span></div>
+    {% endif %}
+  </div>
 </section>

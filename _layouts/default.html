@@ -24,10 +24,12 @@
       </nav>
     </header>
     <main id="main-content">{{ content }}</main>
+    {% unless page.hide_footer %}
     <footer class="site-footer">
       <span>UC Philosophy Society</span>
       <a href="{{ '/' | relative_url }}">Back to home ↑</a>
     </footer>
+    {% endunless %}
   </div>
 </body>
 </html>

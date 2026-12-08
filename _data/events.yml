@@ -6,4 +6,6 @@
 #     time: "6:00 pm"
 #     location: "Room to be confirmed"
 #     description: "A casual discussion."
+#     image: "/assets/images/discussion-evening.jpg"
+#     image_alt: "Students discussing philosophy at a society event"
 items: []
