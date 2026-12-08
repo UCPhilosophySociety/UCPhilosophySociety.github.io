@@ -39,7 +39,7 @@ wide: true
     <div id="publication-items">
       {% for item in archive %}
         {% assign is_event = false %}
-        {% if item.collection.label == 'events' %}{% assign is_event = true %}{% endif %}
+        {% if item.collection == 'events' %}{% assign is_event = true %}{% endif %}
         {% if is_event %}
           {% assign minutes_content = item.minutes | default: '' | strip %}
           {% assign recap_content = item.content | strip %}

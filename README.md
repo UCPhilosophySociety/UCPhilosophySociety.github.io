@@ -4,7 +4,7 @@ This is the live GitHub Pages Jekyll site. It is published from `main`; `site-dr
 
 ## The lowest-effort publishing workflow
 
-**An event is one Markdown file.** Copy `_templates/event.md` to `_events/YYYY-MM-DD-title.md`. Fill in `title`, `date`, `time`, `location` and `description`. Jekyll puts it on the Events page automatically. The homepage selects the next upcoming REAL event. No extra index or calendar entry needs editing.
+**An event is one Markdown file.** Copy `_templates/event.md` to `_events/YYYY-MM-DD-title.md`. Fill in `title`, `date`, `time`, `location` and `description`. Jekyll puts it on the Events page automatically. The homepage selects the next upcoming REAL event. No extra index or calendar entry needs editing. Future-dated event documents are enabled in Jekyll so upcoming events also have working detail pages.
 
 After an event, write its recap **in the Markdown body below the front matter** (after the second `---`). If that body contains content, it automatically generates a **Recap** archive entry that links to the recap section of the event page. If the body is empty, there is no recap listing. Add text or images using ordinary Markdown.
 

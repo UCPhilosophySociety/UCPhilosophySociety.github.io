@@ -4,6 +4,8 @@ url: "https://ucphilosophysociety.github.io"
 baseurl: ""
 timezone: Pacific/Auckland
 markdown: kramdown
+# Event documents may be dated in the future and still need public pages.
+future: true
 
 collections:
   events:
